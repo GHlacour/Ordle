@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Ordle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>ORDLE</h1>
+            <p class="subtitle">Gæt det danske ord</p>
+        </header>
+        
+        <div class="game-board" id="game-board"></div>
+        
+        <div class="keyboard" id="keyboard"></div>
+        
+        <div class="game-info">
+            <div class="button-group">
+                <button id="daily-btn">Dagens Ord</button>
+                <button id="practice-btn">Øvelse</button>
+            </div>
+            <p id="timer" class="timer">Tid: 00:00</p>
+            <p id="message"></p>
+            <div id="result-text" class="result-text"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
