@@ -2,9 +2,38 @@
 
 A word guessing game using Danish words.
 
+[![Deploy to GitHub Pages](https://github.com/<your-username>/Ordle/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/<your-username>/Ordle/actions/workflows/deploy-pages.yml)
+
 ## Getting Started
 
 Open the `index.html` file in your web browser to start playing.
+
+## Deploy to GitHub Pages
+
+This repository is configured to automatically deploy to GitHub Pages when you push to the `main` branch.
+
+### Setup Instructions
+
+1. **Enable GitHub Pages** in your repository settings:
+   - Go to your repository on GitHub
+   - Navigate to **Settings > Pages**
+   - Under "Source", select **GitHub Actions**
+
+2. **Wait for deployment**: 
+   - Push your changes to the `main` branch
+   - The workflow will automatically run and deploy your site
+   - Once deployed, your game will be available at:
+     `https://<your-username>.github.io/Ordle/`
+
+3. **Access your game**:
+   - After the workflow completes, visit your GitHub Pages URL
+   - The workflow output will also display the deployment URL
+
+### Manual Trigger
+
+You can manually trigger a deployment by:
+- Pushing any change to the `main` branch
+- Going to **Actions > Deploy to GitHub Pages** and clicking "Run workflow"
 
 ```bash
 # On macOS
@@ -103,10 +132,12 @@ Then copy the words from `danish-5-letter.txt` into your `WORD_LIST` array in `s
 
 ```
 wordle-danish/
-├── index.html    # Main HTML file
-├── style.css     # CSS styling
-├── script.js     # Game logic
-└── README.md     # This file
+├── index.html              # Main HTML file
+├── style.css               # CSS styling
+├── script.js               # Game logic
+├── README.md               # This file
+└── .github/workflows/
+    └── deploy-pages.yml    # GitHub Pages deployment workflow
 ```
 
 ## Danish Keyboard Notes
