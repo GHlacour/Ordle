@@ -44,8 +44,12 @@ h1 {
 
 .subtitle {
     color: #818384;
-    margin: 3px 0 0;
+    margin: 3px 0 min(10px, 2vh) 0;
     font-size: min(1.8vw, 0.85rem);
+}
+
+header .button-group {
+    margin-top: min(10px, 2vh);
 }
 
 .game-board {
@@ -257,6 +261,15 @@ h1 {
     display: none;
     line-height: 1.2;
     word-break: break-word;
+}
+
+.version {
+    margin-top: min(10px, 2vh);
+    font-size: min(1.4vw, 0.7rem);
+    color: #5a5a5a;
+    text-align: center;
+    opacity: 0.6;
+    user-select: none;
 }
 
 .result-text:hover {

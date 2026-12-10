@@ -11,6 +11,10 @@
         <header>
             <h1>ORDLE</h1>
             <p class="subtitle">Gæt det danske ord</p>
+            <div class="button-group">
+                <button id="daily-btn">Dagens Ord</button>
+                <button id="practice-btn">Øvelse</button>
+            </div>
         </header>
         
         <div class="game-board" id="game-board"></div>
@@ -18,14 +22,24 @@
         <div class="keyboard" id="keyboard"></div>
         
         <div class="game-info">
-            <div class="button-group">
-                <button id="daily-btn">Dagens Ord</button>
-                <button id="practice-btn">Øvelse</button>
-            </div>
             <p id="timer" class="timer">Tid: 00:00</p>
             <p id="message"></p>
             <div id="result-text" class="result-text"></div>
+            <div id="version" class="version"></div>
         </div>
+        
+        <script>
+            // Set version from version.txt if available
+            fetch('version.txt?' + Date.now())
+                .then(response => response.text())
+                .then(version => {
+                    document.getElementById('version').textContent = 'v' + version.trim();
+                })
+                .catch(() => {
+                    // Fallback: use build date
+                    document.getElementById('version').textContent = 'v' + new Date().toISOString().substring(0, 10);
+                });
+        </script>
     </div>
     
     <script src="script.js"></script>
