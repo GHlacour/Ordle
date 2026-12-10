@@ -46088,23 +46088,10 @@ function handleEnter() {
         const mins = Math.floor(elapsedTime / 60);
         const secs = elapsedTime % 60;
         
-        // Combined message with time and guess count
-        const winMessage = `Tillykke! Du gættede ordet på ${guessCount} forsøg på ${mins} minut${mins !== 1 ? 'ter' : ''} og ${secs} sekund${secs !== 1 ? 'er' : ''}.`;
-        messageEl.textContent = winMessage;
+        // Single message with time and guess count
+        messageEl.textContent = `Tillykke! Du gættede ordet på ${guessCount} forsøg på ${mins} minut${mins !== 1 ? 'ter' : ''} og ${secs} sekund${secs !== 1 ? 'er' : ''}.`;
         messageEl.className = '';
         isGameOver = true;
-        
-        // Create result text (for copying)
-        resultTextEl.textContent = winMessage;
-        resultTextEl.style.display = 'block';
-        resultTextEl.title = 'Klik for at kopiere';
-        resultTextEl.onclick = () => {
-            navigator.clipboard.writeText(winMessage);
-            resultTextEl.textContent = 'Kopieret! ' + winMessage;
-            setTimeout(() => {
-                resultTextEl.textContent = winMessage;
-            }, 2000);
-        };
         
     } else if (currentRow >= 6) {
         // Game over - out of guesses
@@ -46112,22 +46099,9 @@ function handleEnter() {
         const mins = Math.floor(elapsedTime / 60);
         const secs = elapsedTime % 60;
         
-        messageEl.textContent = `Spillet er slut. Ordet var: ${answer.toUpperCase()}`;
+        messageEl.textContent = `Desværre. Ordet var ${answer.toUpperCase()}. Prøv igen!`;
         messageEl.className = 'error';
         isGameOver = true;
-        
-        // Create result text
-        resultTextEl.textContent = `Desværre. Ordet var ${answer.toUpperCase()}. Prøv igen!`;
-        resultTextEl.style.display = 'block';
-        resultTextEl.title = 'Klik for at kopiere';
-        resultTextEl.onclick = () => {
-            navigator.clipboard.writeText(resultTextEl.textContent);
-            const originalText = resultTextEl.textContent;
-            resultTextEl.textContent = 'Kopieret! ' + originalText;
-            setTimeout(() => {
-                resultTextEl.textContent = originalText;
-            }, 2000);
-        };
     }
 }
 
