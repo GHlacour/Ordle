@@ -46088,19 +46088,21 @@ function handleEnter() {
         const mins = Math.floor(elapsedTime / 60);
         const secs = elapsedTime % 60;
         
-        messageEl.textContent = 'Tillykke! Du vandt!';
+        // Combined message with time and guess count
+        const winMessage = `Tillykke! Du gættede ordet på ${guessCount} forsøg på ${mins} minut${mins !== 1 ? 'ter' : ''} og ${secs} sekund${secs !== 1 ? 'er' : ''}.`;
+        messageEl.textContent = winMessage;
         messageEl.className = '';
         isGameOver = true;
         
-        // Create result text
-        resultTextEl.textContent = `Tillykke! Du gættede ordet på ${guessCount} forsøg på ${mins} minut${mins !== 1 ? 'ter' : ''} og ${secs} sekund${secs !== 1 ? 'er' : ''}.`;
+        // Create result text (for copying)
+        resultTextEl.textContent = winMessage;
         resultTextEl.style.display = 'block';
         resultTextEl.title = 'Klik for at kopiere';
         resultTextEl.onclick = () => {
-            navigator.clipboard.writeText(resultTextEl.textContent);
-            resultTextEl.textContent = 'Kopieret! ' + resultTextEl.textContent;
+            navigator.clipboard.writeText(winMessage);
+            resultTextEl.textContent = 'Kopieret! ' + winMessage;
             setTimeout(() => {
-                resultTextEl.textContent = `Tillykke! Du gættede ordet på ${guessCount} forsøg på ${mins} minut${mins !== 1 ? 'ter' : ''} og ${secs} sekund${secs !== 1 ? 'er' : ''}.`;
+                resultTextEl.textContent = winMessage;
             }, 2000);
         };
         
