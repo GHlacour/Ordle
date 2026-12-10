@@ -10,6 +10,11 @@ body {
     align-items: flex-start;
     padding-top: min(20px, 5vh);
     overflow-y: auto;
+    touch-action: manipulation;
+}
+
+html {
+    touch-action: manipulation;
 }
 
 .game-container {
@@ -21,6 +26,7 @@ body {
     flex-direction: column;
     overflow-y: auto;
     align-items: center;
+    touch-action: manipulation;
 }
 
 header {
@@ -52,6 +58,7 @@ h1 {
     border-radius: 4px;
     max-width: 100%;
     flex-shrink: 1;
+    touch-action: manipulation;
 }
 
 .row {
