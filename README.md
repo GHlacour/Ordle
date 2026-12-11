@@ -109,8 +109,8 @@ Here are some good sources for Danish word lists:
   - https://github.com/SteffenVest/dansk-ord
   - Large collection of Danish words
 
-- **OpenTaal** (for word frequencies)
-  - https://opentaal.org/
+- **Ordregister** (for words in Retskrivningsordbogen)
+  - https://ordregister.dk
 
 #### How to extract 5-letter words:
 
