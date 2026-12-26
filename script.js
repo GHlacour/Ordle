@@ -46190,11 +46190,13 @@ window.addEventListener('keydown', (e) => {
 function startDailyGame() {
     gameMode = 'daily';
     init();
+    dailyBtn.blur();
 }
 
 function startPracticeGame() {
     gameMode = 'practice';
     init();
+    practiceBtn.blur();
 }
 
 dailyBtn.addEventListener('click', startDailyGame);
