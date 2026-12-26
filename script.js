@@ -46176,8 +46176,10 @@ window.addEventListener('keydown', (e) => {
     const key = e.key.toLowerCase();
     
     if (e.key === 'Enter') {
+        e.preventDefault();
         handleEnter();
     } else if (e.key === 'Backspace') {
+        e.preventDefault();
         handleBackspace();
     } else if (/^[a-zåæø]$/i.test(e.key) && currentCol < 5) {
         handleKeyPress(e.key);
